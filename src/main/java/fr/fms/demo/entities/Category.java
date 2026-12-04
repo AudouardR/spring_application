@@ -1,9 +1,12 @@
 package fr.fms.demo.entities;
 
+import java.util.Collection;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Category {
@@ -11,6 +14,9 @@ public class Category {
 	private long id;
 	
 	private String name;
+	
+	@OneToMany(mappedBy = "category")
+	private Collection<Article> articles;
 	
 	public Category () {}
 	
