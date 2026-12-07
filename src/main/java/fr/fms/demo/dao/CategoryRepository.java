@@ -8,5 +8,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CategoryRepository extends JpaRepository<Category, Long> {
-	List<Category> findAll(Sort sort);
+	List<Category> findByOrderByNameAsc();
+	List<Category> findByOrderByNameDesc();
 }

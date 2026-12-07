@@ -46,6 +46,10 @@ public class Article {
 		return price;
 	}
 	
+	public Category getCategory() {
+		return category;
+	}
+	
 	public void setName(String name) {
 		this.name = name;
 	}
@@ -56,6 +60,10 @@ public class Article {
 	
 	public void setPrice(double price) {
 		this.price = price;
+	}
+	
+	public void setCategory(Category category) {
+		this.category = category;
 	}
 	
 	@Override

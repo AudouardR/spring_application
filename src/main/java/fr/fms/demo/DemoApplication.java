@@ -3,6 +3,7 @@ package fr.fms.demo;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 
 import fr.fms.demo.dao.ArticleRepository;
@@ -36,48 +37,86 @@ public class DemoApplication implements CommandLineRunner {
     	articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 1000, smartphone));
     	articleRepository.save(new Article("iPhone 17", "Apple", 1200, smartphone));
     	articleRepository.save(new Article("R510", "Asus", 2000, laptop));
+    	articleRepository.save(new Article("MacBook Air", "Apple", 2500, laptop));
     	articleRepository.save(new Article("Xbox One", "Microsoft", 400, console));
+    	articleRepository.save(new Article("Nintendo Switch 2", "Nintendo", 450, console));
     	
     	// Exercice 1.2
     	
-    	for (Article article : articleRepository.findAllById((long) 1)) {
-    		System.out.println(article);
-    	}
+    	findAllArticlesById(1);
     	
-    	for (Article article : articleRepository.findAll(Sort.by(Sort.Direction.ASC, "id"))) {
-    		System.out.println(article);
-    	}
+    	findAllArticlesAsc();
     	
     	// Exercice 1.3
     	
-    	for (Article article : articleRepository.findByBrand("Apple")) {
-    		System.out.println(article);
-    	}
+    	findArticlesByBrandContainsAndNameContains("Apple", "iPhone");
     	
     	// Exercice 1.4
     	
-    	articleRepository.deleteById((long) 1);
+    	deleteArticleById(1);
     	
     	// Exercice 1.5
     	
-    	for (Article article : articleRepository.findAllById((long) 2)) {
-    		article.setPrice(1100);
-    		articleRepository.save(article);
-    	}
+    	updateArticleById(2, "iPhone 28,5 Perfect Pro Max Super", "Apple", 1100, smartphone);
     	
     	// Exercice 1.6
     	
-    	for (Category category : categoryRepository.findAll(Sort.by(Sort.Direction.ASC, "name"))) {
-    		System.out.println(category);
-    	}
-    	for (Category category : categoryRepository.findAll(Sort.by(Sort.Direction.DESC, "name"))) {
-    		System.out.println(category);
-    	}
+    	findAllCategoriesAsc();
+    	findAllCategoriesDesc();
     	
     	// Exercice 1.7
     	
-    	for (Article article : articleRepository.findByBrandAndPrice("Apple", 1000)) {
+    	findAllArticlesPage(0, 5);
+    	
+    }
+
+	private void updateArticleById(long id, String name, String brand, double price, Category category) {
+		for (Article article : articleRepository.findAllById(id)) {
+    		if (name != article.getName()) { article.setName(name); }
+    		if (brand != article.getBrand()) { article.setBrand(brand); }
+    		if (price != article.getPrice()) { article.setPrice(price); }
+    		if (category != article.getCategory()) { article.setCategory(category); }
+    		articleRepository.save(article);
+    	}
+	}
+
+	private void findAllArticlesPage(int pageNumber, int pageSize) {
+		for (Article article : articleRepository.findAll(PageRequest.of(pageNumber, pageSize, Sort.by(Sort.Direction.ASC, "name")))) {
     		System.out.println(article);
     	}
-    }
+	}
+
+	private void findAllCategoriesDesc() {
+		for (Category category : categoryRepository.findByOrderByNameDesc()) {
+    		System.out.println(category);
+    	}
+	}
+
+	private void findAllCategoriesAsc() {
+		for (Category category : categoryRepository.findByOrderByNameAsc()) {
+    		System.out.println(category);
+    	}
+	}
+
+	private void deleteArticleById(long id) {
+		articleRepository.deleteById(id);
+	}
+
+	private void findArticlesByBrandContainsAndNameContains(String brandName, String name) {
+		for (Article article : articleRepository.findByBrandContainsAndNameContains(brandName, name)) {
+    		System.out.println(article);
+    	}
+	}
+
+	private void findAllArticlesAsc() {
+		for (Article article : articleRepository.findAll(Sort.by(Sort.Direction.ASC, "id"))) {
+    		System.out.println(article);
+    	}
+	}
+
+	private void findAllArticlesById(long id) {
+		for (Article article : articleRepository.findAllById(id)) {
+    		System.out.println(article);
+    	}
+	}
 }
