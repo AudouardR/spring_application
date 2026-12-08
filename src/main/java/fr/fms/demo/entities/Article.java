@@ -68,6 +68,6 @@ public class Article {
 	
 	@Override
 	public String toString() {
-		return "[Article numéro " + id + "; " + name + "; " + brand + "; " + price + "€]";
+		return "[Article numéro " + id + "; " + name + "; " + brand + "; " + price + "€; " + category.getName() + "]";
 	}
 }

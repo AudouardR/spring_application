@@ -1,6 +1,7 @@
 package fr.fms.demo.dao;
 
 import fr.fms.demo.entities.Article;
+import fr.fms.demo.entities.Category;
 
 import java.util.List;
 
@@ -17,6 +18,7 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 	List<Article> findByBrandContainsAndNameContains(String brand, String name);
 	List<Article> findByBrandContains(String brand);
 	List<Article> findByBrandAndPrice(String brand, double price);
+	List<Article> findByCategory(Category category);
 	
 	void deleteById(Long Id);
 }
